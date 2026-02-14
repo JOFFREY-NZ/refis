@@ -1,251 +1,168 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <!-- =========================
-       BASE
-  ========================== -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VEXA – Le marché central de votre ville</title>
+
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- Meta description & Open Graph -->
   <meta name="description" content="VEXA est une plateforme de vente, échange et transport de produits locaux entre villes et pays. Rapide, fiable et sécurisée.">
-
-  <!-- =========================
-       SEO & PARTAGE SOCIAL
-  ========================== -->
-
-  <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
   <meta property="og:title" content="VEXA – Achetez et échangez en toute confiance">
   <meta property="og:description" content="Achetez, vendez et échangez rapidement entre villes et pays avec VEXA.">
   <meta property="og:image" content="https://vexa.app/cover.jpg">
   <meta property="og:url" content="https://vexa.app">
   <meta property="og:type" content="website">
-
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="VEXA – Le marché central de votre ville">
   <meta name="twitter:description" content="Achetez, vendez et échangez rapidement entre villes et pays.">
   <meta name="twitter:image" content="https://vexa.app/cover.jpg">
 
-  <!-- =========================
-       ICONES & STYLES
-  ========================== -->
-
-  <!-- Font Awesome (icônes) -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    referrerpolicy="no-referrer"
-  >
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
 
   <!-- Favicon -->
   <link rel="icon" href="icon.jpg">
-
-  <!-- CSS -->
-  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-<!-- =========================
-     SPLASH SCREEN
-========================== -->
-<div id="splash">
-  <img src="brand.png" alt="VEXA logo">
-  <p>Vente • Échange • Transport</p>
-</div>
-
-<!-- =========================
-     HEADER
-========================== -->
-<header>
-  <img src="brand.png" class="logo" alt="VEXA">
-</header>
-
-<!-- =========================
-  <!-- =========================
-     PAGE HOME
-========================== -->
-<section id="home" class="page active">
-
-  <!-- HERO -->
-  <div class="home-hero">
-    <h1>Le marché central de votre ville</h1>
-    <p>Achetez, vendez et échangez localement et au-delà</p>
+  <!-- SPLASH -->
+  <div id="splash">
+    <img src="brand.png" alt="VEXA logo">
+    <p>Vente • Échange • Transport</p>
   </div>
 
-  <!-- SEARCH & FILTERS -->
-  <div class="filters-container">
-    <div class="search-box">
-      <i class="fas fa-search"></i>
-      <input 
-        type="text" 
-        id="searchInput" 
-        placeholder="Rechercher un produit ou une boutique…"
-        autocomplete="off"
-      >
-      <div id="search-suggestions"></div>
-    </div>
+  <!-- APP -->
+  <div id="app" class="hidden">
 
-    <div class="filters">
-      <select id="cityFilter">
-        <option value="">Toutes les villes</option>
-        <option value="Goma">Goma</option>
-        <option value="Beni">Beni</option>
-        <option value="Bukavu">Bukavu</option>
-      </select>
+    <!-- LOGIN CONTAINER -->
+    <div id="login-container" class="hidden">
+      <!-- Google Sign-In -->
+      <div id="g_id_onload"
+           data-client_id="272360633807-7ap43dkqi3kk3pidrge329543m2t11hn.apps.googleusercontent.com"
+           data-callback="handleGoogleCredentialResponse"
+           data-auto_prompt="true">
+      </div>
+      <div class="g_id_signin" data-type="standard"></div>
+
+      <!-- Apple Sign-In -->
+      <div id="appleid-signin"
+           data-color="black"
+           data-border="true"
+           data-type="sign in"
+           data-width="200"
+           data-height="40">
+      </div>
     </div>
+    <!-- Google Identity Services -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+<div id="login-container" class="hidden">
+  <div id="g_id_onload"
+       data-client_id="TON_CLIENT_ID_GOOGLE"
+       data-callback="handleGoogleCredentialResponse"
+       data-auto_prompt="false">
   </div>
 
-  <!-- CATEGORIES -->
-  <div class="categories">
-    <button class="active">Tous</button>
-    <button>Maison</button>
-    <button>Mode</button>
-    <button>Services</button>
+  <div class="g_id_signin"
+       data-type="standard"
+       data-size="large"
+       data-theme="outline"
+       data-text="signin_with"
+       data-shape="rectangular"
+       data-logo_alignment="left">
   </div>
-
-  <!-- FEED -->
-  <div class="feed">
-
-    <!-- VENDEUR -->
-    <div class="seller-card">
-      <div class="seller-header">
-        <h3>Marché Central Goma</h3>
-        <span>📍 Goma</span>
-      </div>
-
-      <div class="seller-products">
-        <div class="product-slide">
-          <img src="cover.jpg">
-          <p>Riz local 25kg</p>
-        </div>
-        <div class="product-slide">
-          <img src="cover.jpg">
-          <p>Huile végétale</p>
-        </div>
-        <div class="product-slide">
-          <img src="cover.jpg">
-          <p>Haricots rouges</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- AUTRE VENDEUR -->
-    <div class="seller-card">
-      <div class="seller-header">
-        <h3>Fournisseur Butembo</h3>
-        <span>📍 Butembo</span>
-      </div>
-
-      <div class="seller-products">
-        <div class="product-slide">
-          <img src="cover.jpg">
-          <p>Ciment</p>
-        </div>
-        <div class="product-slide">
-          <img src="cover.jpg">
-          <p>Sucre brun</p>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-</section>
-
-
-  <!-- PRODUITS RÉCENTS -->
- <section class="home-products">
-  <h3>Produits récents</h3>
-  <div class="product-grid" id="home-product-grid"></div>
-
-  <button class="see-more" onclick="navigate('products')">
-    Voir tous les produits
-  </button>
-</section>
-
-  <!-- VILLES -->
-  <section class="home-cities">
-    <h3>Villes actives</h3>
-    <div class="cities">
-      <span>Goma</span>
-      <span>Beni</span>
-      <span>Butembo</span>
-      <span>Kampala</span>
-      <span class="coming">Kigali</span>
-    </div>
-  </section>
-
 </div>
 
 
-<!-- =========================
-     SECTIONS HOME
-========================== -->
-<section class="home-sections">
+    <!-- PAGES -->
+    <!-- HOME -->
+    <section id="home" class="page hidden">
+      <div class="home-hero">
+        <h1>Le business ne s’arrête pas à une seule ville</h1>
+        <p>Découvrez ce qui se vend le plus autour de vous et ailleurs</p>
+      </div>
 
-  <h3>Affiches promotionnelles</h3>
-  <div class="horizontal-scroll">
-    <img src="cover.jpg" alt="Promotion VEXA">
-    <img src="cover.jpg" alt="Promotion VEXA">
-    <img src="cover.jpg" alt="Promotion VEXA">
+      <div class="filters-container">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Rechercher un produit, une boutique, un service…">
+          <div id="search-suggestions"></div>
+        </div>
+        <div class="filters">
+          <select id="cityFilter">
+            <option value="">Toutes les villes</option>
+            <option value="Goma">Goma</option>
+            <option value="Beni">Beni</option>
+            <option value="Butembo">Butembo</option>
+            <option value="Bukavu">Bukavu</option>
+            <option value="Kampala">Kampala</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="categories" id="categoryBar">
+        <button class="active" data-category="">Tous</button>
+        <button data-category="Maison">Maison</button>
+        <button data-category="Mode">Mode</button>
+        <button data-category="Services">Services</button>
+        <button data-category="Alimentation">Alimentation</button>
+        <button data-category="Tech">Tech</button>
+      </div>
+
+      <div class="product-grid" id="home-product-grid"></div>
+    </section>
+
+    <!-- PRODUITS -->
+    <section id="products" class="page hidden">
+      <header class="page-header">
+        <h2>Produits disponibles</h2>
+        <p>Trouvez ce que vous cherchez autour de vous</p>
+      </header>
+
+      <div class="categories" id="productCategories">
+        <button class="cat active" data-category="">Tous</button>
+        <button class="cat" data-category="Maison">Maison</button>
+        <button class="cat" data-category="Mode">Mode</button>
+        <button class="cat" data-category="Services">Services</button>
+        <button class="cat" data-category="Alimentation">Alimentation</button>
+        <button class="cat" data-category="Tech">Tech</button>
+      </div>
+
+      <div class="product-grid" id="product-list"></div>
+    </section>
+
+    <!-- PANIER -->
+    <section id="cart" class="page hidden">
+      <header class="page-header">
+        <h2>Votre panier</h2>
+      </header>
+
+      <div id="cart-items" class="cart-items">
+        <p class="empty">Votre panier est vide</p>
+      </div>
+
+      <div class="cart-footer">
+        <strong>Total : <span id="cart-total">0 $</span></strong>
+        <button class="btn-primary" onclick="sendWhatsApp()">Commander via WhatsApp</button>
+      </div>
+    </section>
+
+    <!-- NAVIGATION BASSE -->
+    <nav class="bottom-nav">
+      <button data-page="home" onclick="navigate('home')"><i class="fa-solid fa-house"></i><span>Accueil</span></button>
+      <button data-page="products" onclick="navigate('products')"><i class="fa-solid fa-box"></i><span>Produits</span></button>
+      <button data-page="cart" onclick="navigate('cart')"><i class="fa-solid fa-cart-shopping"></i><span>Panier</span><small id="cart-count">0</small></button>
+    </nav>
+
   </div>
 
-  <h3>Produits populaires</h3>
-  <div class="horizontal-scroll">
-    <div class="mini-card">Riz local</div>
-    <div class="mini-card">Ciment</div>
-    <div class="mini-card">Huile</div>
-  </div>
-
-
-</section>
-
-<!-- =========================
-     PAGE PRODUITS
-========================== -->
-<section id="products" class="page">
-  <h2>Produits disponibles</h2>
-  <div class="product-grid" id="product-grid"></div>
-</section>
-
-<!-- =========================
-     PAGE PANIER
-========================== -->
-<section id="cart" class="page">
-  <h2>Panier</h2>
-  <ul id="cart-items"></ul>
-
-  <button class="whatsapp" onclick="sendWhatsApp()">
-    Commander via WhatsApp
-  </button>
-</section>
-
-<!-- =========================
-     NAVIGATION BASSE
-========================== -->
-<nav class="bottom-nav">
-  <button data-page="home" onclick="navigate('home')" class="active">
-    <i class="fa-solid fa-house"></i>
-    <span>Accueil</span>
-  </button>
-
-  <button data-page="products" onclick="navigate('products')">
-    <i class="fa-solid fa-box"></i>
-    <span>Produits</span>
-  </button>
-
-  <button data-page="cart" onclick="navigate('cart')">
-    <i class="fa-solid fa-cart-shopping"></i>
-    <span>Panier</span>
-    <small id="cart-count">0</small>
-  </button>
-</nav>
-
-<!-- =========================
-     JS
-========================== -->
-<script src="js/main.js"></script>
-
+  <!-- JS -->
+  <script src="js/main.js"></script>
 </body>
 </html>

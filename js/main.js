@@ -1,190 +1,200 @@
 // =======================
-// Splash Screen
+// ÉTAT
 // =======================
-window.addEventListener("load", () => {
-  const splash = document.getElementById("splash");
-  if (!splash) return;
+let products = [...Array(30)].map((_, i) => ({
+  id: i+1,
+  name: `Produit ${i+1}`,
+  category: ["Maison","Mode","Services","Alimentation","Tech"][i%5],
+  city: ["Goma","Beni","Butembo","Bukavu","Kampala"][i%5],
+  price: 5+i,
+  currency: "USD",
+  img: "https://via.placeholder.com/300"
+}));
 
-  setTimeout(() => {
-    splash.style.display = "none";
-  }, 3000);
-});
-
-// =======================
-// Navigation
-// =======================
-function navigate(pageId) {
-  const pages = document.querySelectorAll(".page");
-  const targetPage = document.getElementById(pageId);
-  if (!targetPage) return;
-
-  pages.forEach(p => p.classList.remove("active"));
-  targetPage.classList.add("active");
-
-  document
-    .querySelectorAll(".bottom-nav button")
-    .forEach(btn => btn.classList.remove("active"));
-
-  const activeBtn = document.querySelector(
-    `.bottom-nav button[data-page="${pageId}"]`
-  );
-  if (activeBtn) activeBtn.classList.add("active");
-
-  if (pageId === "cart") updateCart();
-}
-
-// =======================
-// Données Produits (SOURCE UNIQUE)
-// =======================
-const products = [
-  { id: 1, name: "Riz local 25kg", city: "Beni", category: "Maison", price: 45, currency: "USD", views: 120, img: "cover.jpg" },
-  { id: 2, name: "Haricots rouges", city: "Butembo", category: "Maison", price: 18, currency: "USD", views: 80, img: "cover.jpg" },
-  { id: 3, name: "Huile végétale", city: "Goma", category: "Maison", price: 22, currency: "USD", views: 150, img: "cover.jpg" },
-  { id: 4, name: "Sucre brun", city: "Kampala", category: "Maison", price: 12, currency: "USD", views: 60, img: "cover.jpg" },
-  { id: 5, name: "Ciment", city: "Butembo", category: "Services", price: 9, currency: "USD", views: 200, img: "cover.jpg" },
-  { id: 6, name: "Poissons fumés", city: "Goma", category: "Mode", price: 16, currency: "USD", views: 95, img: "cover.jpg" }
-];
-
-// =======================
-// Produits récents (Accueil)
-// =======================
-document.addEventListener("DOMContentLoaded", () => {
-  const homeGrid = document.getElementById("home-product-grid");
-  if (!homeGrid) return;
-
-  const recent = [...products]
-    .sort((a, b) => b.views - a.views)
-    .slice(0, 4);
-
-  homeGrid.innerHTML = recent.map(p => `
-    <div class="product-card">
-      <img src="${p.img}" alt="${p.name}">
-      <h4>${p.name}</h4>
-      <p class="price">${p.price} ${p.currency}</p>
-      <p class="city">${p.city}</p>
-    </div>
-  `).join("");
-});
-
-// =======================
-// Filtres & Recherche
-// =======================
-let selectedCategory = "";
-
-function filterCategory(category) {
-  selectedCategory = category;
-  applyFilters();
-}
-
-function applyFilters() {
-  const search = document.getElementById("searchInput")?.value.toLowerCase() || "";
-  const city = document.getElementById("cityFilter")?.value || "";
-
-  const filtered = products.filter(p =>
-    p.name.toLowerCase().includes(search) &&
-    (!city || p.city === city) &&
-    (!selectedCategory || p.category === selectedCategory)
-  );
-
-  renderProducts(filtered);
-}
-
-// =======================
-// Affichage Produits
-// =======================
-function renderProducts(list) {
-  const grid = document.getElementById("product-grid");
-  if (!grid) return;
-
-  grid.innerHTML = list.length
-    ? list.map(p => `
-        <div class="product-card">
-          <img src="${p.img}" alt="${p.name}">
-          <h4>${p.name}</h4>
-          <p class="city">${p.city}</p>
-          <p class="price">${p.price} ${p.currency}</p>
-          <button onclick="addToCart(${p.id})">Ajouter</button>
-        </div>
-      `).join("")
-    : "<p>Aucun produit trouvé.</p>";
-}
-
-// =======================
-// Initialisation Produits
-// =======================
-document.addEventListener("DOMContentLoaded", () => {
-  renderProducts(products);
-});
-
-// =======================
-// Panier
-// =======================
+let filteredProducts = [...products];
 let cart = [];
-
-function addToCart(id) {
-  const product = products.find(p => p.id === id);
-  if (!product) return;
-  cart.push(product);
-  updateCart();
-}
-
-function updateCart() {
-  const cartItems = document.getElementById("cart-items");
-  const cartCount = document.getElementById("cart-count");
-  if (!cartItems || !cartCount) return;
-
-  let total = 0;
-  cartItems.innerHTML = cart.map((p, i) => {
-    total += p.price;
-    return `<li>${i + 1}. ${p.name} – ${p.price} ${p.currency}</li>`;
-  }).join("");
-
-  cartItems.innerHTML += `<li><strong>Total : ${total} USD</strong></li>`;
-  cartCount.textContent = cart.length;
-}
+let visibleCount = 12;
+let userEmail = "";
 
 // =======================
-// WhatsApp
+// NAVIGATION
 // =======================
-function sendWhatsApp() {
-  if (!cart.length) return alert("Votre panier est vide.");
-
-  let msg = "🛒 COMMANDE VEXA\n\n";
-  cart.forEach((p, i) => {
-    msg += `${i + 1}. ${p.name} – ${p.price} ${p.currency}\n`;
-  });
-
-  window.open(
-    `https://wa.me/243850522052?text=${encodeURIComponent(msg)}`,
-    "_blank"
-  );
-}
-const searchInput = document.getElementById("searchInput");
-const suggestionsBox = document.getElementById("search-suggestions");
-
-searchInput.addEventListener("input", () => {
-  const value = searchInput.value.toLowerCase().trim();
-  suggestionsBox.innerHTML = "";
-
-  if (!value) {
-    suggestionsBox.style.display = "none";
-    return;
+function navigate(pageId){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  const page = document.getElementById(pageId);
+  if(page){
+    page.classList.add("active");
+    page.style.opacity = 0;
+    page.style.transform = "translateY(20px)";
+    setTimeout(()=>{
+      page.style.transition="opacity 0.4s ease, transform 0.4s ease";
+      page.style.opacity = 1;
+      page.style.transform = "translateY(0)";
+    },50);
   }
 
-  const matches = products.filter(p =>
-    p.name.toLowerCase().includes(value)
-  );
+  document.querySelectorAll(".bottom-nav button").forEach(btn=>btn.classList.remove("active"));
+  document.querySelector(`.bottom-nav button[data-page="${pageId}"]`)?.classList.add("active");
 
-  matches.slice(0,5).forEach(p => {
-    const div = document.createElement("div");
-    div.textContent = p.name;
-    div.onclick = () => {
-      searchInput.value = p.name;
-      suggestionsBox.style.display = "none";
-      renderProducts([p]);
-    };
-    suggestionsBox.appendChild(div);
+  if(pageId==="home") renderHomeProducts(true);
+  if(pageId==="products") renderProductsTab();
+}
+
+// =======================
+// PRODUITS
+// =======================
+function renderHomeProducts(reset=false){
+  const grid = document.getElementById("home-product-grid");
+  if(!grid) return;
+  if(reset) grid.innerHTML = "";
+
+  filteredProducts.slice(0, visibleCount).forEach(p=>{
+    if(document.getElementById(`p-${p.id}`)) return;
+    grid.innerHTML += `
+      <div class="product-card" id="p-${p.id}">
+        <img src="${p.img}" alt="${p.name}">
+        <h4>${p.name}</h4>
+        <p class="price">${p.price} ${p.currency}</p>
+        <p class="city">${p.city}</p>
+        <button onclick="addToCart(${p.id})">Ajouter au panier</button>
+      </div>
+    `;
   });
+}
 
-  suggestionsBox.style.display = matches.length ? "block" : "none";
+function renderProductsTab(){
+  const grid = document.getElementById("product-list");
+  if(!grid) return;
+  grid.innerHTML="";
+  filteredProducts.forEach(p=>{
+    grid.innerHTML += `
+      <div class="product-card">
+        <img src="${p.img}" alt="${p.name}">
+        <h4>${p.name}</h4>
+        <p class="price">${p.price} ${p.currency}</p>
+        <p class="city">${p.city}</p>
+        <button onclick="addToCart(${p.id})">Ajouter au panier</button>
+      </div>
+    `;
+  });
+}
+
+// =======================
+// PANIER
+// =======================
+function addToCart(id){
+  const product = products.find(p=>p.id===id);
+  cart.push(product);
+  document.getElementById("cart-count").textContent = cart.length;
+  renderCart();
+}
+
+function renderCart(){
+  const container = document.getElementById("cart-items");
+  container.innerHTML="";
+  let total=0;
+  if(cart.length===0){
+    container.innerHTML=`<p class="empty">Votre panier est vide</p>`;
+    document.getElementById("cart-total").textContent="0 $";
+    return;
+  }
+  cart.forEach(p=>{
+    total+=p.price;
+    container.innerHTML += `<div class="cart-item"><span>${p.name}</span><strong>${p.price} $</strong></div>`;
+  });
+  document.getElementById("cart-total").textContent = total+" $";
+}
+
+// =======================
+// WHATSAPP
+// =======================
+function sendWhatsApp(){
+  if(cart.length===0) return alert("Panier vide !");
+  let msg=`Bonjour, je souhaite commander via VEXA (${userEmail}):\n`;
+  cart.forEach(p=> msg+=`- ${p.name} : ${p.price} $\n`);
+  msg+=`Total: ${cart.reduce((a,b)=>a+b.price,0)} $`;
+  const url=`https://wa.me/243850522052?text=${encodeURIComponent(msg)}`;
+  window.open(url,"_blank");
+}
+
+// =======================
+// AUTH GOOGLE
+// =======================
+function handleGoogleCredentialResponse(response){
+  const payload = parseJwt(response.credential);
+  userEmail = payload.email;
+  localStorage.setItem("vexa_user_email", userEmail);
+  showConnectedMessage(userEmail);
+  navigate("home");
+}
+
+function parseJwt(token){
+  const base64Url = token.split('.')[1];
+  const base64 = base64Url.replace(/-/g,'+').replace(/_/g,'/');
+  return JSON.parse(atob(base64));
+}
+
+// =======================
+// AUTH APPLE
+// =======================
+function handleAppleSignIn(event){
+  const email = event.detail.email || localStorage.getItem("apple_email");
+  userEmail = email;
+  localStorage.setItem("vexa_user_email", userEmail);
+  showConnectedMessage(userEmail);
+  navigate("home");
+}
+
+// =======================
+// MESSAGE CONNECTÉ
+// =======================
+function showConnectedMessage(email){
+  const msg = document.createElement("div");
+  msg.className = "connected-msg";
+  msg.innerText = `Connecté en tant que ${email}`;
+  document.body.appendChild(msg);
+
+  msg.style.opacity=0;
+  msg.style.transition="opacity 0.5s ease";
+  setTimeout(()=>{ msg.style.opacity=1; },50);
+
+  setTimeout(()=>{
+    msg.style.opacity=0;
+    setTimeout(()=> msg.remove(),600);
+  },1500);
+}
+
+// =======================
+// SCROLL INFINI
+// =======================
+window.addEventListener("scroll", ()=>{
+  if(!document.getElementById("home").classList.contains("active")) return;
+  if(window.innerHeight + window.scrollY >= document.body.offsetHeight-300){
+    visibleCount += 8;
+    renderHomeProducts();
+  }
+});
+
+// =======================
+// INITIALISATION
+// =======================
+window.addEventListener("load", ()=>{
+  const splash = document.getElementById("splash");
+  const app = document.getElementById("app");
+
+  setTimeout(()=>{
+    splash.classList.add("fade-out");
+    setTimeout(()=>{
+      splash.style.display="none";
+      const detectedEmail = localStorage.getItem("vexa_user_email");
+      if(detectedEmail){
+        userEmail = detectedEmail;
+        showConnectedMessage(userEmail);
+        navigate("home");
+      } else {
+        document.getElementById("login-container").classList.remove("hidden");
+      }
+      app.classList.remove("hidden");
+    },600);
+  },1800);
 });
